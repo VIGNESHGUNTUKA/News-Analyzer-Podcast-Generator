@@ -1,109 +1,49 @@
 {
     "information": {
         "realTimeArticles": {
-            "message": "Real-time news data is only available on paid plans. Free plan has a 12-hour delay. Upgrade your plan here to remove the delay: https://gnews.io/change-plan"
+            "message": "On the Free plan, articles arrive with a 12-hour delay. Paid plans return them in real time: https://gnews.io/pricing"
         }
     },
-    "totalArticles": 302058,
+    "totalArticles": 338694,
     "articles": [
         {
-            "id": "7cb44379586cdcbb69fdc2c1d70c79fe",
-            "title": "iPhone 18 Pro Max: Price in India, launch date, camera upgrade, new processor and more we know ahead of September launch",
-            "description": "Apple is expected to unveil the iPhone 18 Pro Max in September with the A20 Pro chip, camera upgrades, improved battery efficiency, and a possible price increase in India.",
-            "content": "Apple is expected to unveil the iPhone 18 Pro Max at its annual September launch event, where the company is also likely to introduce the iPhone 18 Pro and a new iPhone Ultra. While Apple has not officially confirmed the event, multiple reports sugge... [2797 chars]",
-            "url": "https://www.moneycontrol.com/technology/iphone-18-pro-max-price-in-india-launch-date-camera-upgrade-new-processor-and-more-we-know-ahead-of-september-launch-article-14012717.html",
-            "image": "https://images.moneycontrol.com/static-mcnews/2026/08/20260811041609_iPhone-18-Pro-Max-colour-options.png",
-            "publishedAt": "2026-08-22T03:36:54Z",
+            "id": "f3b8109a4a616bead4d0b6106c2ef213",
+            "title": "Xbox Streams GTA VI Directly to Samsung Smart TVs, No Console Needed",
+            "description": "Microsoft has expanded Grand Theft Auto VI on Xbox Cloud Gaming to Samsung smart TVs, allowing owners of the sets to stream the game without an Xbox…",
+            "content": "Microsoft has widened access to Grand Theft Auto VI on Xbox Cloud Gaming to Samsung smart TVs, letting owners of the sets stream the blockbuster title without an Xbox One or Xbox Series S/X console. Samsung announced the move on Tuesday, calling it t... [2387 chars]",
+            "url": "https://finance.biggo.com/news/e64787d2-dc86-43d8-97f8-d34763df25b9",
+            "image": "https://img.biggo.com/PI_1CGFSMwY5mEyw5DeZWeWRvjJreyfHhK3xWX6ireM/fit/1200/0/sm/0/aHR0cHM6Ly9pbWcuYmdvLm9uZS9uZXdzLWltYWdlL2FpX2dlbmVyYXRlZC8yMDI2LTEyL2U2NDc4N2QyLWRjODYtNDNkOC05N2Y4LWQzNDc2M2RmMjViOV8xNzk2NzU4NzI5X2RlZmF1bHQuanBn.jpg",
+            "publishedAt": "2026-12-08T19:35:00Z",
             "lang": "en",
             "source": {
-                "id": "d602a2d12746f6ca2f63931f376faf99",
-                "name": "Moneycontrol.com",
-                "url": "https://www.moneycontrol.com"
+                "id": "f7129da1f1607dc4a23396c6ed5cfab9",
+                "name": "BigGo Finance",
+                "url": "https://finance.biggo.com"
             }
         },
         {
-            "id": "8dc6009fcdc12e7d4122f50a6452adbb",
-            "title": "Apple cuts jobs in Siri, Vision Pro immersive video and gaming teams",
-            "description": "Apple Inc. is laying off over 200 employees from its Siri digital assistant and Vision Pro headset teams to streamline operations and enhance its focus on new devices and artificial intelligence technologies. The layoffs include changes to the Intelligent Systems Experience team as Apple shifts toward AI-driven features and prepares for the launch of smart glasses.",
-            "content": "Apple Inc. is cutting jobs across teams responsible for the Siri digital assistant and the Vision Pro headset, part of an effort to focus on new devices and artificial intelligence.\nApple is also laying off employees in its Intelligent Systems Experi... [3562 chars]",
-            "url": "https://retail.economictimes.indiatimes.com/news/consumer-durables-and-information-technology/consumer-electronics/apple-cuts-jobs-in-siri-vision-pro-immersive-video-and-gaming-teams/133416694",
-            "image": "https://etimg.etb2bimg.com/thumb/msid-133416694,imgsize-42332,width-1200,height=627,overlay-etretail,resizemode-75/consumer-durables-and-information-technology/consumer-electronics/apple-cuts-jobs-in-siri-vision-pro-immersive-video-and-gaming-teams.jpg",
-            "publishedAt": "2026-08-22T03:31:59Z",
+            "id": "2526bc372d890b01cb01268ab473b36d",
+            "title": "French startup Alatyr targets first data centre in space by 2030",
+            "description": "By Forrest Crellin PARIS, Dec 8 (Reuters) - French startup Alatyr plans to send its first data centre to space by late 2030, Chief Executive Emeric Lhomme said on Tuesday, as it seeks to compete with better-funded US rivals to use plentiful solar power to bring down data computing costs.",
+            "content": "By Forrest Crellin\nPARIS, Dec 8 (Reuters) - French startup Alatyr plans to send its first data centre to space by late 2030, Chief Executive Emeric Lhomme said on Tuesday, as it seeks to compete with better-funded US rivals to use plentiful solar pow... [2385 chars]",
+            "url": "https://live.euronext.com/en/financial-news/french-startup-alatyr-targets-first-data-centre-space-2030",
+            "image": "https://live.euronext.com/favicon.ico",
+            "publishedAt": "2026-12-08T19:08:50Z",
             "lang": "en",
             "source": {
-                "id": "2da407367e094ebce13447927d080c14",
-                "name": "ET Retail",
-                "url": "https://retail.economictimes.indiatimes.com"
+                "id": "a3aef06f6e620295d8e0c513729af2f7",
+                "name": "Euronext Markets: Real-time Stock Market Data | live",
+                "url": "https://live.euronext.com"
             }
         },
         {
-            "id": "14f33d4df5cd2c389842297b2e912b8a",
-            "title": "Apple cuts jobs in Siri, Vision Pro immersive video, and gaming teams",
-            "description": "Apple is also laying off employees in its Intelligent Systems Experience, a team within its software engineering organisation responsible for some of the AI features on its devices",
-            "content": "Apple is also laying off employees in its Intelligent Systems Experience, a team within its software engineering organisation responsible for some of the AI features on its devices\nApple is largely shutting down a team focused on gaming for its Visio... [3656 chars]",
-            "url": "https://www.business-standard.com/technology/tech-news/apple-cuts-jobs-in-siri-vision-pro-immersive-video-and-gaming-teams-126082200095_1.html",
-            "image": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-08/22/thumb/fitandfill/1200X628/1787367007-9598.jpg",
-            "publishedAt": "2026-08-22T02:50:53Z",
-            "lang": "en",
-            "source": {
-                "id": "5ed2df194738c4214db138d4e70f2425",
-                "name": "Business Standard",
-                "url": "https://www.business-standard.com"
-            }
-        },
-        {
-            "id": "0da9cf941a3be88bc014f147be1d9122",
-            "title": "Borderlands 4 DLC “Story Pack 2: FL4K and the Last Resort” gets a release date: New Vault Hunter, new map zone and more",
-            "description": "New Vault Hunter “Loveless the Hacker” and a new tropical map zone called “Providence” to arrive.",
-            "content": "Market Mastery\nWebinar by Vishal Malkan\nFind the weak links\nin your portfolio by Vishal Malkan\n“Story Pack 2: FL4K and the Last Resort”, the upcoming DLC for Borderlands 4, has a confirmed release date. The new Borderlands 4 downloadable content will... [1916 chars]",
-            "url": "https://www.moneycontrol.com/technology/borderlands-4-dlc-story-pack-2-fl4k-and-the-last-resort-gets-a-release-date-new-vault-hunter-new-map-zone-and-more-article-14012606.html",
-            "image": "https://images.moneycontrol.com/static-mcnews/2026/08/20260821150307_Borderlands-4-DLC.png",
-            "publishedAt": "2026-08-22T02:00:05Z",
-            "lang": "en",
-            "source": {
-                "id": "d602a2d12746f6ca2f63931f376faf99",
-                "name": "Moneycontrol.com",
-                "url": "https://www.moneycontrol.com"
-            }
-        },
-        {
-            "id": "2048db20a13c6855750a0f5b60884272",
-            "title": "Trump to honour historic Artemis II crew",
-            "description": "The mission followed Artemis I, an uncrewed test flight that travelled around the Moon before returning to Earth.",
-            "content": "Washington: President Donald Trump will award the Congressional Space Medal of Honour to the four astronauts who completed NASA’s Artemis II mission around the Moon, the space agency said Friday.\nNASA astronauts Reid Wiseman, Victor Glover and Christ... [2646 chars]",
-            "url": "https://www.thehansindia.com/news/international/trump-to-honour-historic-artemis-ii-crew-1112511",
-            "image": "https://assets.thehansindia.com/h-upload/2026/08/18/1691189-trump.jpg",
-            "publishedAt": "2026-08-22T00:27:48Z",
-            "lang": "en",
-            "source": {
-                "id": "116a2645295bce1ab4f5e7272581297a",
-                "name": "The Hans India",
-                "url": "https://www.thehansindia.com"
-            }
-        },
-        {
-            "id": "4e9f11c144a42534f22318d7db295114",
-            "title": "'Hoping for a Huge October Surprise, But Not Holding My Breath' - Arc Raiders Players Torn After Embark Delays Future Expeditions Until Early 2027",
-            "description": "\"...if it's what has to be done to improve Expeditions so be it.\"",
-            "content": "Embark Studios has announced that all future Arc Raiders Expeditions have been delayed until early 2027 as it aims to \"return with major improvements\" following community feedback.\n\"We have been carefully reviewing your feedback on Expeditions,\" Emba... [3694 chars]",
-            "url": "https://in.ign.com/arc-raiders/269741/hoping-for-a-huge-october-surprise-but-not-holding-my-breath-arc-raiders-players-torn-after-embark-d",
-            "image": "https://sm.ign.com/t/ign_in/news/h/hoping-for/hoping-for-a-huge-october-surprise-but-not-holding-my-breath_1yt6.1200.jpg",
-            "publishedAt": "2026-08-22T00:24:58Z",
-            "lang": "en",
-            "source": {
-                "id": "ca576fa3e29ba4e38eed45fbadfabea6",
-                "name": "IGN India",
-                "url": "https://in.ign.com"
-            }
-        },
-        {
-            "id": "34e256c9586ee57f140082c00d8b2bfb",
-            "title": "Call of Duty: Modern Warfare 4 Switch 2 60 fps performance impresses in first video",
-            "description": "Early indications are that Modern Warfare 4 beta will meet expectations on the Switch 2. Videos have surfaced showing the Call of Duty game rendering the chaotic action at 60 fps. Still, some textures and animations are a step down from the PS5, Xbox, and PC versions.",
-            "content": "Nintendo loyalists have long awaited the return of a Call of Duty game. With its beta weekend approaching, footage of the Call of Duty: Modern Warfare 4 Switch 2 port has emerged. YouTuber BoTalksGames applauded the shooter’s performance, which targe... [1810 chars]",
-            "url": "https://www.notebookcheck.net/Call-of-Duty-Modern-Warfare-4-Switch-2-60-fps-performance-impresses-in-first-video.1375159.0.html",
-            "image": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/CallofDutyModernWarfare4Switch2.jpg",
-            "publishedAt": "2026-08-21T21:50:00Z",
+            "id": "a6845200a6eb3aec813654309541c235",
+            "title": "GTA 6 now playable on Samsung Smart TVs - no Sony PS5 or Xbox console required",
+            "description": "Samsung has announced that you can now play <.i>Grand Theft Auto 6 on select Samsung TVs. The game works through Xbox Cloud Gaming and requires no console. What you will need, however, is a fast internet connection, a compatible Bluetooth controller, and a copy of GTA 6.",
+            "content": "If you don't have a Sony PlayStation 5 or an Xbox Series S | X console and still want to play GTA 6, Samsung has some good news for you. Samsung has now announced that owners of a selection of Smart TVs released after 2021 can play GTA 6 on their TVs... [632 chars]",
+            "url": "https://www.notebookcheck.net/GTA-6-now-playable-on-Samsung-Smart-TVs-no-Sony-PS5-or-Xbox-console-required.1472002.0.html",
+            "image": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Samsung-TVs-can-now-play-GTA-6-without-any-console.jpg",
+            "publishedAt": "2026-12-08T19:06:00Z",
             "lang": "en",
             "source": {
                 "id": "6f43ddc905277d3cab59591df0bcaa6d",
@@ -112,13 +52,13 @@
             }
         },
         {
-            "id": "552e02b9d9cef7deb63bfe5505dfc080",
-            "title": "Activision reveals system requirements for Modern Warfare 4 Beta on PC",
-            "description": "Activision has released detailed system requirements for the upcoming Call of Duty: Modern Warfare 4 Beta. Along with the minimum and recommended system requirements, the publisher has also announced a new shader pre-loading feature to go with its TPM 2.0 and Secure Boot requirements for anti-cheat software.",
-            "content": "Activision has released the official PC system requirements for the Call of Duty: Modern Warfare 4 Beta. Unsurprisingly for some, the minimum end of this tier is really low-spec, and most gamers won’t have a hard time trying to run the beta. At a min... [2003 chars]",
-            "url": "https://www.notebookcheck.net/Activision-reveals-system-requirements-for-Modern-Warfare-4-Beta-on-PC.1375163.0.html",
-            "image": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/MW4-BETA-Activision.jpg.jpeg",
-            "publishedAt": "2026-08-21T18:41:00Z",
+            "id": "da58911d88b687cd2350ced6bd7ca73e",
+            "title": "Microsoft ships final 2026 Windows 11 update KB5135566",
+            "description": "Microsoft is rolling out Windows 11 KB5135566 as 2026's final update, bringing a gradual UI rollout, five-digit builds, and known bugs to check before you install.",
+            "content": "Microsoft is rolling out the Windows 11 December 2026 Patch Tuesday update (KB5135566) for versions 26H2, 25H2, and 24H2. It advances systems to builds 26300.10248, 26200.10248, and 26100.10248, making it the first security release with five-digit bu... [2343 chars]",
+            "url": "https://www.notebookcheck.net/Microsoft-ships-final-2026-Windows-11-update-KB5135566.1471999.0.html",
+            "image": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Windows-11-KB5135566.jpg",
+            "publishedAt": "2026-12-08T19:01:00Z",
             "lang": "en",
             "source": {
                 "id": "6f43ddc905277d3cab59591df0bcaa6d",
@@ -127,33 +67,93 @@
             }
         },
         {
-            "id": "82c3163ea3c18c6b95a27bdb5fee97df",
-            "title": "Meta Launches AI-Powered Mac App And Expands Vibe-Coded Gaming Platform Pocket",
-            "description": "Meta announced a new Mac application for Meta AI featuring system-wide dictation and screen-context awareness powered by its Muse Spark model, joining",
-            "content": "Meta announced a new Mac application for Meta AI featuring system-wide dictation and screen-context awareness powered by its Muse Spark model, joining similar tools from Wispr Flow and Google’s Gemini app. The release accompanied a broader business-f... [1102 chars]",
-            "url": "https://theaiinsider.tech/2026/08/21/meta-launches-ai-powered-mac-app-and-expands-vibe-coded-gaming-platform-pocket/",
-            "image": "https://theaiinsider.tech/wp-content/uploads/2026/08/mr26tqghgmc-1.jpg",
-            "publishedAt": "2026-08-21T18:22:03Z",
+            "id": "533fb2f5462c23a4ab4d3a2374d57e55",
+            "title": "Best AirPods deal: Get Apple AirPods Pro 3 for $149",
+            "description": "As of Dec. 8, get a pair of Apple AirPods Pro 3 for $149.",
+            "content": "SAVE $100: As of Dec. 8, get the Apple AirPods Pro 3 for $149 at Amazon, down from their usual price of $199. That's a discount of 40%.\nBlack Friday and Cyber Monday may have already come and gone, but that doesn't mean you can't still save a little ... [1883 chars]",
+            "url": "https://mashable.com/tech/dec-8-apple-airpods-pro-3-deal",
+            "image": "https://helios-i.mashable.com/imagery/articles/02YmiphI3YqfhUxpGGwc1sH/hero-image.fill.size_1200x675.v1796753101.png",
+            "publishedAt": "2026-12-08T18:09:05Z",
             "lang": "en",
             "source": {
-                "id": "7a5ba58a0a9c0c1adfee054c37e4b5b2",
-                "name": "AI Insider",
-                "url": "https://theaiinsider.tech"
+                "id": "46629ea6ebf50ca97b330731a94e40b7",
+                "name": "Mashable",
+                "url": "https://mashable.com"
             }
         },
         {
-            "id": "cddd40226d3aadf50af581173c0a68ba",
-            "title": "Take-Two Subpoenas Microsoft and Discord Over GTA 6 Leaks",
-            "description": "Take-Two has filed federal court subpoenas against Microsoft and Discord, seeking records to identify who leaked Grand Theft Auto VI gameplay footage",
-            "content": "Take-Two Interactive has asked a US federal court to subpoena Microsoft and Discord for records that could identify the people behind a wave of leaked Grand Theft Auto VI footage.\nThe petitions, filed with the Southern District Court of New York on A... [1982 chars]",
-            "url": "https://t2online.in/tech/gaming/take-two-subpoenas-microsoft-and-discord-to-identify-gta-vi-leaker/2007423",
-            "image": "https://images.t2online.in/cdn-cgi/image/width=1200,fit=pad,gravity=auto,quality=50,format=auto/https://apis.t2online.in/getImageStream/8736/1787335832284.jpg",
-            "publishedAt": "2026-08-21T18:08:00Z",
+            "id": "5e4a61fe3ebc64a77a20e31264d4432e",
+            "title": "Marvel Rivals Season 11.5 Dev Vision: Dracula Joins as Vanguard and Doom Arrives in PvE Mode",
+            "description": "Check out the full rundown of Marvel Rivals Season 11.5 roadmap and everything coming with the latest season to the game.",
+            "content": "Marvel Rivals has released a brand-new Dev Vision Vol. 24 ahead of the release of Season 11.5 this Friday, December 11, 2026, finally bringing Dracula to the game.\nRivals Creative Director GuangGuang and Lead Combat Designer Zhiyong took fans through... [2053 chars]",
+            "url": "https://beebom.com/marvel-rivals-season-11-5-dev-vision/",
+            "image": "https://static.beebom.com/wp-content/uploads/2026/12/marvel-rivals-dracula-doom.jpg",
+            "publishedAt": "2026-12-08T17:40:43Z",
             "lang": "en",
             "source": {
-                "id": "92bb3036dd91749dde09b90d23c9a7ba",
-                "name": "t2ONLINE",
-                "url": "https://t2online.in"
+                "id": "8a3877d2249e51ed04e9995e5f897cbb",
+                "name": "Beebom",
+                "url": "https://beebom.com"
+            }
+        },
+        {
+            "id": "cbef58b1fed4d76d8ecebefb07bc603f",
+            "title": "Google Launches Nano Banana 3 With Layered Image Editing",
+            "description": "Google launched Nano Banana 3 on December 8, 2026, alongside a redesigned image-generation and editing experience in the Gemini app. The release centers on finer revision control: users can isolate an object, split a fla...",
+            "content": "Google launched Nano Banana 3 on December 8, 2026, alongside a redesigned image-generation and editing experience in the Gemini app. The release centers on finer revision control: users can isolate an object, split a flat image into layers and change... [4034 chars]",
+            "url": "https://www.unite.ai/google-launches-nano-banana-3-with-layered-image-editing/",
+            "image": "https://www.unite.ai/wp-content/uploads/2026/12/google-launches-nano-banana-3-with-layered-image-editing.jpg",
+            "publishedAt": "2026-12-08T17:19:02Z",
+            "lang": "en",
+            "source": {
+                "id": "693ecdda12636c304f2b65148ab5b47a",
+                "name": "Unite.AI",
+                "url": "https://www.unite.ai"
+            }
+        },
+        {
+            "id": "cf89df0bfdcb76d8aef5bdcde8d8dfc2",
+            "title": "Nothing launches Ear (note) with a 16 feet AI recorder built into the case",
+            "description": "Instead of selling a separate AI wearable, Nothing has hidden a standalone voice recorder inside the squared, machined aluminum case of its new Ear (note), complete with Walkman-inspired buttons and 53 hours of offline storage. Backed by the new Essential app and direct MCP links to ChatGPT, Claude, and Gemini, the $199 earbuds pair dual-driver LDAC audio with hands-free note-taking.",
+            "content": "Instead of selling a separate AI wearable, Nothing has hidden a standalone voice recorder inside the squared, machined aluminum case of its new Ear (note), complete with Walkman-inspired buttons and 53 hours of offline storage. Backed by the new Esse... [4708 chars]",
+            "url": "https://www.notebookcheck.net/Nothing-launches-Ear-note-with-a-5-meter-AI-recorder-built-into-the-case.1471989.0.html",
+            "image": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/The-Nothing-Ear-note-with-a-voice-recorder.jpg",
+            "publishedAt": "2026-12-08T17:16:00Z",
+            "lang": "en",
+            "source": {
+                "id": "6f43ddc905277d3cab59591df0bcaa6d",
+                "name": "Notebookcheck",
+                "url": "https://www.notebookcheck.net"
+            }
+        },
+        {
+            "id": "17a7a527d0f447f6d725621df99e1612",
+            "title": "Google Ads Is Getting Nano Banana 3, Google's New Image Model",
+            "description": "Google says Nano Banana 3 can edit one object or line of text at a time. It's rolling out across products, including Google Ads.",
+            "content": "Google announced that Nano Banana 3, its new image model, allows marketers to pick one object or line of text within an image and move, recolor or rewrite it. The rest of the image stays unchanged.\nGoogle gave several examples, including swapping a h... [4424 chars]",
+            "url": "https://www.searchenginejournal.com/google-ads-nano-banana-3/600633/",
+            "image": "https://cdn.searchenginejournal.com/wp-content/uploads/2026/12/google-nano-banana-3-soap-to-soda.jpg",
+            "publishedAt": "2026-12-08T17:00:22Z",
+            "lang": "en",
+            "source": {
+                "id": "4d5121c254fc143a88f86130c36ede5a",
+                "name": "Search Engine Journal",
+                "url": "https://www.searchenginejournal.com"
+            }
+        },
+        {
+            "id": "f952e5fcf82b7769330fd9f22ee8416a",
+            "title": "LG Electronics Expands LG Sound Suite with New Compact Soundbar and Subwoofer",
+            "description": "News Summary , , , , , , • LG Electronics is expanding LG Sound Suite with the new H5 soundbar and W5 wireless subwoofer, bringing its flexible, immersive surround sound experience to a wider range of living spaces and personal preferences., , , , , • Dolby Atmos® FlexConnect™ lets consumers position compatible LG Sound Suite speakers more freely around their living space, allowing immersive surround sound to adapt to the home rather than requiring a conventional fixed-speaker layout., , , , , • The H7...",
+            "content": "News Summary\nLG Electronics is expanding LG Sound Suite with the new H5 soundbar and W5 wireless subwoofer, bringing its flexible, immersive surround sound experience to a wider range of living spaces and personal preferences.\nDolby Atmos® FlexConnec... [4180 chars]",
+            "url": "https://www.webwire.com/ViewPressRel.asp?aId=365254",
+            "image": "https://photos.webwire.com/prmedia/6/365254/365254-1-m.jpg",
+            "publishedAt": "2026-12-08T16:59:59Z",
+            "lang": "en",
+            "source": {
+                "id": "a69a8f098e2b07b632c070225aacd637",
+                "name": "WebWire",
+                "url": "https://www.webwire.com"
             }
         }
     ]

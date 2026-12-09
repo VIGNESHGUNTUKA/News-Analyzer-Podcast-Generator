@@ -1,7 +1,10 @@
 // UI State & Elements
 let currentMode = 'manual';
 let generatedPodcasts = [];
-let bookmarkedPodcasts = JSON.parse(localStorage.getItem('newsPodBookmarks')) || [];
+let allHeadlines = [];
+let showAllHeadlines = false;
+let showAllPodcasts = false;
+let bookmarkedPodcasts = [];
 let currentPlayingFile = null;
 let currentPlayingIndex = -1;
 
@@ -25,13 +28,43 @@ const VOICES_MAP = {
     ]
 };
 
+function safeCreateIcons() {
+    if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+    }
+}
+
+function escapeHtml(str) {
+    return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function showToast(message) {
+    const existing = document.querySelector('.toast-banner');
+    if (existing) existing.remove();
+
+    const toast = document.createElement('div');
+    toast.className = 'toast-banner';
+    toast.innerHTML = `<i data-lucide="bell"></i><span>${escapeHtml(message)}</span>`;
+    document.body.appendChild(toast);
+    safeCreateIcons();
+
+    setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+    }, 3200);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-    // Initialize Lucide Icons
-    lucide.createIcons();
+    safeCreateIcons();
 
     // DOM Elements
     const navItems = document.querySelectorAll('.nav-item');
     const modeCards = document.querySelectorAll('.mode-card');
+    const pageContainer = document.querySelector('.page-container');
     const manualWorkspace = document.getElementById('manual-workspace');
     const automaticWorkspace = document.getElementById('automatic-workspace');
     const prefLanguage = document.getElementById('pref-language');
@@ -44,6 +77,39 @@ document.addEventListener('DOMContentLoaded', () => {
     const loadingOverlay = document.getElementById('loading-overlay');
     const loadingText = loadingOverlay.querySelector('h4');
     const loadingDesc = loadingOverlay.querySelector('p');
+
+    // Page Sections for Page Transitions
+    const welcomeSection = document.getElementById('welcome-section');
+    const chooseModeSection = document.getElementById('choose-mode-section');
+    const workspaceSection = document.getElementById('workspace-section');
+    const preferencesSection = document.getElementById('preferences-section');
+    const feedGridSection = document.getElementById('feed-grid-section');
+    const historySection = document.getElementById('history-section');
+    const bookmarksSection = document.getElementById('bookmarks-section');
+    const settingsSection = document.getElementById('settings-section');
+    const aboutSection = document.getElementById('about-us-section');
+
+    const allPageSections = [
+        welcomeSection,
+        chooseModeSection,
+        workspaceSection,
+        preferencesSection,
+        feedGridSection,
+        historySection,
+        bookmarksSection,
+        settingsSection,
+        aboutSection
+    ].filter(Boolean);
+
+    // View All & Notification Controls
+    const viewAllHeadlinesBtn = document.getElementById('view-all-headlines');
+    const viewAllPodcastsBtn = document.getElementById('view-all-podcasts');
+    const notificationBtn = document.querySelector('.notification-btn');
+
+    // Settings Controls
+    const settingDefaultMode = document.getElementById('setting-default-mode');
+    const settingDefaultLanguage = document.getElementById('setting-default-language');
+    const btnSaveSettings = document.getElementById('btn-save-settings');
 
     // Audio Player Elements
     const audioEl = document.getElementById('html5-audio');
@@ -61,53 +127,71 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnMute = document.getElementById('player-mute-btn');
     const favoriteBtn = document.querySelector('.favorite-btn');
 
+    function animateVisibleSections(sectionsToShow) {
+        allPageSections.forEach(sec => {
+            sec.classList.remove('page-transition-in', 'active');
+            if (sectionsToShow.includes(sec)) {
+                sec.classList.remove('hidden');
+                void sec.offsetWidth; // trigger reflow for smooth transition
+                sec.classList.add('page-transition-in');
+            } else {
+                sec.classList.add('hidden');
+            }
+        });
+        if (pageContainer) {
+            pageContainer.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    function navigateToTab(tab) {
+        navItems.forEach(n => {
+            n.classList.toggle('active', n.getAttribute('data-tab') === tab);
+        });
+
+        if (tab === 'home') {
+            animateVisibleSections([
+                welcomeSection,
+                chooseModeSection,
+                workspaceSection,
+                preferencesSection,
+                feedGridSection,
+                bookmarksSection,
+                aboutSection
+            ]);
+            if (welcomeSection) welcomeSection.classList.add('active');
+        } else if (tab === 'manual') {
+            animateVisibleSections([chooseModeSection, workspaceSection, preferencesSection]);
+            switchMode('manual');
+        } else if (tab === 'automatic') {
+            animateVisibleSections([chooseModeSection, workspaceSection, preferencesSection]);
+            switchMode('automatic');
+        } else if (tab === 'history') {
+            renderHistory();
+            animateVisibleSections([historySection]);
+        } else if (tab === 'bookmarks') {
+            renderBookmarks();
+            animateVisibleSections([bookmarksSection]);
+            if (bookmarksSection) bookmarksSection.classList.add('active');
+        } else if (tab === 'settings') {
+            animateVisibleSections([settingsSection]);
+        } else if (tab === 'about') {
+            animateVisibleSections([aboutSection]);
+            if (aboutSection) aboutSection.classList.add('active');
+        }
+    }
+
     // 1. Navigation Tab Switching
     navItems.forEach(item => {
         item.addEventListener('click', (e) => {
             e.preventDefault();
-            navItems.forEach(n => n.classList.remove('active'));
-            item.classList.add('active');
-
             const tab = item.getAttribute('data-tab');
-            
-            // Clear active green border highlights from all sections and mode cards
-            const welcomeBanner = document.querySelector('.welcome-banner');
-            const bookEl = document.getElementById('bookmarks-section');
-            const aboutEl = document.getElementById('about-us-section');
-            if (welcomeBanner) welcomeBanner.classList.remove('active');
-            if (bookEl) bookEl.classList.remove('active');
-            if (aboutEl) aboutEl.classList.remove('active');
-
-            if (tab === 'home') {
-                document.querySelector('.page-container').classList.remove('hidden');
-                document.querySelector('.page-container').scrollTo({ top: 0, behavior: 'smooth' });
-                if (welcomeBanner) welcomeBanner.classList.add('active');
-            } else if (tab === 'manual') {
-                switchMode('manual');
-            } else if (tab === 'automatic') {
-                switchMode('automatic');
-            } else if (tab === 'categories') {
-                document.querySelector('.page-container').scrollTo({ top: 0, behavior: 'smooth' });
-            } else if (tab === 'bookmarks') {
-                if (bookEl) {
-                    bookEl.classList.add('active');
-                    bookEl.scrollIntoView({ behavior: 'smooth' });
-                }
-            } else if (tab === 'about') {
-                if (aboutEl) {
-                    aboutEl.classList.add('active');
-                    aboutEl.scrollIntoView({ behavior: 'smooth' });
-                }
-            }
+            navigateToTab(tab);
         });
     });
 
     // 2. Mode Cards Switching
     modeCards.forEach(card => {
         card.addEventListener('click', () => {
-            modeCards.forEach(c => c.classList.remove('active'));
-            card.classList.add('active');
-
             const mode = card.getAttribute('data-mode');
             switchMode(mode);
         });
@@ -115,22 +199,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function switchMode(mode) {
         currentMode = mode;
-        const welcomeBanner = document.querySelector('.welcome-banner');
-        if (welcomeBanner) welcomeBanner.classList.remove('active');
+        if (welcomeSection) welcomeSection.classList.remove('active');
         if (mode === 'manual') {
             manualWorkspace.classList.remove('hidden');
             automaticWorkspace.classList.add('hidden');
             if (prefCategoryWrapper) prefCategoryWrapper.style.display = 'none';
-            document.querySelector('[data-mode="manual"]').classList.add('active');
-            document.querySelector('[data-mode="automatic"]').classList.remove('active');
+            document.querySelector('[data-mode="manual"]')?.classList.add('active');
+            document.querySelector('[data-mode="automatic"]')?.classList.remove('active');
         } else {
             manualWorkspace.classList.add('hidden');
             automaticWorkspace.classList.remove('hidden');
             if (prefCategoryWrapper) prefCategoryWrapper.style.display = 'flex';
-            document.querySelector('[data-mode="manual"]').classList.remove('active');
-            document.querySelector('[data-mode="automatic"]').classList.add('active');
+            document.querySelector('[data-mode="manual"]')?.classList.remove('active');
+            document.querySelector('[data-mode="automatic"]')?.classList.add('active');
         }
-        document.querySelector('.page-container').scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // Category Card Selection & Dropdown Sync
@@ -149,19 +231,14 @@ document.addEventListener('DOMContentLoaded', () => {
         prefCategory.addEventListener('change', () => {
             const selectedCat = prefCategory.value;
             categoryCards.forEach(card => {
-                if (card.getAttribute('data-category') === selectedCat) {
-                    card.classList.add('active');
-                } else {
-                    card.classList.remove('active');
-                }
+                card.classList.toggle('active', card.getAttribute('data-category') === selectedCat);
             });
         });
     }
 
     // 3. Language & Voice Dropdown Integration
     prefLanguage.addEventListener('change', () => {
-        const lang = prefLanguage.value;
-        populateVoices(lang);
+        populateVoices(prefLanguage.value);
     });
 
     function populateVoices(language) {
@@ -175,106 +252,148 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 4. Load Headlines
+    // 4. Load & Render Headlines
+    function renderHeadlines() {
+        const container = document.getElementById('headlines-container');
+        if (!allHeadlines.length) {
+            container.innerHTML = '<div class="headline-skeleton">No headlines collected yet.</div>';
+            return;
+        }
+
+        container.innerHTML = '';
+        const itemsToShow = showAllHeadlines ? allHeadlines : allHeadlines.slice(0, 5);
+        itemsToShow.forEach((art) => {
+            const card = document.createElement('div');
+            card.className = 'headline-card';
+            const fallbackImg = 'https://images.unsplash.com/photo-1495020689067-958852a6565d?w=150';
+            card.innerHTML = `
+                <img class="headline-img" src="${escapeHtml(art.image || fallbackImg)}" alt="News Image">
+                <div class="headline-content">
+                    <div class="headline-meta">
+                        <span class="headline-category">${escapeHtml(art.category)}</span>
+                        <span>&bull;</span>
+                        <span>${escapeHtml(art.source)}</span>
+                        <span>&bull;</span>
+                        <span>${escapeHtml(art.publishedAt)}</span>
+                    </div>
+                    <h4 class="headline-title">${escapeHtml(art.title)}</h4>
+                </div>
+            `;
+            card.addEventListener('click', () => {
+                if (currentMode !== 'manual') {
+                    switchMode('manual');
+                }
+                newsTextarea.value = `${art.title || ''}\n\n${art.description || ''}`.trim();
+                newsTextarea.focus();
+            });
+            container.appendChild(card);
+        });
+    }
+
     async function loadHeadlines() {
         const container = document.getElementById('headlines-container');
         try {
             const res = await fetch('/api/headlines');
-            const headlines = await res.json();
-
-            if (headlines.length === 0) {
-                container.innerHTML = '<div class="headline-skeleton">No headlines collected yet.</div>';
-                return;
-            }
-
-            container.innerHTML = '';
-            const top10Headlines = headlines.slice(0, 5);
-            top10Headlines.forEach((art, index) => {
-                const card = document.createElement('div');
-                card.className = 'headline-card';
-                card.innerHTML = `
-                    <img class="headline-img" src="${art.image || 'https://images.unsplash.com/photo-1495020689067-958852a6565d?w=150'}" alt="News Image">
-                    <div class="headline-content">
-                        <div class="headline-meta">
-                            <span class="headline-category">${art.category}</span>
-                            <span>&bull;</span>
-                            <span>${art.source}</span>
-                            <span>&bull;</span>
-                            <span>${art.publishedAt}</span>
-                        </div>
-                        <h4 class="headline-title">${art.title}</h4>
-                    </div>
-                `;
-                // Autofill textarea when clicking headlines (for convenience in manual mode)
-                card.addEventListener('click', () => {
-                    if (currentMode === 'manual') {
-                        newsTextarea.value = `${art.title}\n\n${art.description}`;
-                        newsTextarea.focus();
-                    }
-                });
-                container.appendChild(card);
-            });
+            if (!res.ok) throw new Error('Failed to fetch headlines');
+            allHeadlines = await res.json();
+            renderHeadlines();
         } catch (e) {
             console.error(e);
             container.innerHTML = '<div class="headline-skeleton">Failed to load headlines.</div>';
         }
     }
 
-    // 5. Load Podcasts
+    if (viewAllHeadlinesBtn) {
+        viewAllHeadlinesBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showAllHeadlines = !showAllHeadlines;
+            viewAllHeadlinesBtn.textContent = showAllHeadlines ? 'Show Less' : 'View All';
+            renderHeadlines();
+        });
+    }
+
+    // 5. Bookmarks & Podcasts Helpers
+    function buildPodcastCard(pod, isBookmarkView = false) {
+        const isPlaying = currentPlayingFile === pod.filename;
+        const isBookmarked = bookmarkedPodcasts.some(b => b.filename === pod.filename);
+        const card = document.createElement('div');
+        card.className = `podcast-card ${isPlaying ? 'playing' : ''}`;
+        card.innerHTML = `
+            <div class="podcast-left">
+                <div class="podcast-play-btn" data-url="${escapeHtml(pod.url)}" data-filename="${escapeHtml(pod.filename)}">
+                    <i data-lucide="${isPlaying && !audioEl.paused ? 'pause' : 'play'}"></i>
+                </div>
+                <div class="podcast-info">
+                    <h4 class="podcast-title">${escapeHtml(pod.category)} News Podcast - ${escapeHtml(pod.language)}</h4>
+                    <p class="podcast-meta">${escapeHtml(pod.date)}</p>
+                </div>
+            </div>
+            <div class="podcast-actions">
+                <a href="${escapeHtml(pod.url)}" download="${escapeHtml(pod.filename)}" class="podcast-action-btn" title="Download Audio">
+                    <i data-lucide="download"></i>
+                </a>
+                <button class="podcast-action-btn favorite-podcast-btn ${isBookmarked || isBookmarkView ? 'active' : ''}" title="${isBookmarkView ? 'Remove Bookmark' : 'Bookmark'}">
+                    <i data-lucide="bookmark"></i>
+                </button>
+            </div>
+        `;
+
+        card.querySelector('.podcast-play-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            playPodcast(pod);
+        });
+
+        card.querySelector('.favorite-podcast-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleBookmark(pod);
+        });
+
+        return card;
+    }
+
+    function renderPodcastList(container, items, emptyMessage) {
+        if (!container) return;
+        if (!items.length) {
+            container.innerHTML = `<div class="podcast-skeleton">${escapeHtml(emptyMessage)}</div>`;
+            return;
+        }
+        container.innerHTML = '';
+        items.forEach(pod => container.appendChild(buildPodcastCard(pod)));
+        safeCreateIcons();
+    }
+
+    function renderRecentPodcasts() {
+        const container = document.getElementById('podcasts-container');
+        const items = showAllPodcasts ? generatedPodcasts : generatedPodcasts.slice(0, 5);
+        renderPodcastList(container, items, 'No podcasts generated yet. Set preferences and click Generate!');
+    }
+
+    function renderHistory() {
+        const container = document.getElementById('history-container');
+        renderPodcastList(container, generatedPodcasts, 'No podcasts generated yet.');
+    }
+
+    async function loadBookmarks() {
+        try {
+            const res = await fetch('/api/bookmarks');
+            if (res.ok) {
+                bookmarkedPodcasts = await res.json();
+            }
+        } catch (e) {
+            console.error('Failed to load bookmarks:', e);
+        }
+        renderBookmarks();
+        updateFavoritePlayerButton();
+    }
+
     async function loadPodcasts() {
         const container = document.getElementById('podcasts-container');
         try {
             const res = await fetch('/api/podcasts');
+            if (!res.ok) throw new Error('Failed to fetch podcasts');
             generatedPodcasts = await res.json();
-
-            if (generatedPodcasts.length === 0) {
-                container.innerHTML = '<div class="podcast-skeleton">No podcasts generated yet. Set preferences and click Generate!</div>';
-                return;
-            }
-
-            container.innerHTML = '';
-            generatedPodcasts.forEach((pod) => {
-                const isPlaying = currentPlayingFile === pod.filename;
-                const isBookmarked = bookmarkedPodcasts.some(b => b.filename === pod.filename);
-                const card = document.createElement('div');
-                card.className = `podcast-card ${isPlaying ? 'playing' : ''}`;
-                card.innerHTML = `
-                    <div class="podcast-left">
-                        <div class="podcast-play-btn" data-url="${pod.url}" data-filename="${pod.filename}">
-                            <i data-lucide="${isPlaying && !audioEl.paused ? 'pause' : 'play'}"></i>
-                        </div>
-                        <div class="podcast-info">
-                            <h4 class="podcast-title">${pod.category} News Podcast - ${pod.language}</h4>
-                            <p class="podcast-meta">${pod.date}</p>
-                        </div>
-                    </div>
-                    <div class="podcast-actions">
-                        <a href="${pod.url}" download="${pod.filename}" class="podcast-action-btn" title="Download Audio">
-                            <i data-lucide="download"></i>
-                        </a>
-                        <button class="podcast-action-btn favorite-podcast-btn ${isBookmarked ? 'active' : ''}" title="Bookmark">
-                            <i data-lucide="bookmark"></i>
-                        </button>
-                    </div>
-                `;
-
-                // Click card play button
-                const playBtn = card.querySelector('.podcast-play-btn');
-                playBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    playPodcast(pod);
-                });
-
-                // Bookmark toggle handler
-                const bookmarkBtn = card.querySelector('.favorite-podcast-btn');
-                bookmarkBtn.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    toggleBookmark(pod);
-                });
-
-                container.appendChild(card);
-            });
-            lucide.createIcons();
+            renderRecentPodcasts();
+            renderHistory();
             renderBookmarks();
         } catch (e) {
             console.error(e);
@@ -282,20 +401,38 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Toggle Bookmark Function
-    function toggleBookmark(pod) {
-        const index = bookmarkedPodcasts.findIndex(b => b.filename === pod.filename);
-        if (index > -1) {
-            bookmarkedPodcasts.splice(index, 1);
-        } else {
-            bookmarkedPodcasts.push(pod);
-        }
-        localStorage.setItem('newsPodBookmarks', JSON.stringify(bookmarkedPodcasts));
-        loadPodcasts();
-        renderBookmarks();
+    if (viewAllPodcastsBtn) {
+        viewAllPodcastsBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showAllPodcasts = !showAllPodcasts;
+            viewAllPodcastsBtn.textContent = showAllPodcasts ? 'Show Less' : 'View All';
+            renderRecentPodcasts();
+        });
     }
 
-    // Render Bookmarks Section Function
+    async function toggleBookmark(pod) {
+        try {
+            const res = await fetch('/api/bookmarks/toggle', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ filename: pod.filename })
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+                bookmarkedPodcasts = data.bookmarks || [];
+                renderRecentPodcasts();
+                renderHistory();
+                renderBookmarks();
+                updateFavoritePlayerButton();
+                showToast(data.action === 'added' ? 'Podcast bookmarked' : 'Bookmark removed');
+                return;
+            }
+        } catch (e) {
+            console.error('Bookmark toggle failed:', e);
+        }
+        showToast('Could not update bookmark');
+    }
+
     function renderBookmarks() {
         const bContainer = document.getElementById('bookmarks-container');
         if (!bContainer) return;
@@ -307,50 +444,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         bContainer.innerHTML = '';
         bookmarkedPodcasts.forEach((pod) => {
-            const isPlaying = currentPlayingFile === pod.filename;
-            const card = document.createElement('div');
-            card.className = `podcast-card ${isPlaying ? 'playing' : ''}`;
-            card.innerHTML = `
-                <div class="podcast-left">
-                    <div class="podcast-play-btn" data-url="${pod.url}" data-filename="${pod.filename}">
-                        <i data-lucide="${isPlaying && !audioEl.paused ? 'pause' : 'play'}"></i>
-                    </div>
-                    <div class="podcast-info">
-                        <h4 class="podcast-title">${pod.category} News Podcast - ${pod.language}</h4>
-                        <p class="podcast-meta">${pod.date}</p>
-                    </div>
-                </div>
-                <div class="podcast-actions">
-                    <a href="${pod.url}" download="${pod.filename}" class="podcast-action-btn" title="Download Audio">
-                        <i data-lucide="download"></i>
-                    </a>
-                    <button class="podcast-action-btn favorite-podcast-btn active" title="Remove Bookmark">
-                        <i data-lucide="bookmark"></i>
-                    </button>
-                </div>
-            `;
-
-            const playBtn = card.querySelector('.podcast-play-btn');
-            playBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                playPodcast(pod);
-            });
-
-            const bookmarkBtn = card.querySelector('.favorite-podcast-btn');
-            bookmarkBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                toggleBookmark(pod);
-            });
-
-            bContainer.appendChild(card);
+            bContainer.appendChild(buildPodcastCard(pod, true));
         });
-        lucide.createIcons();
+        safeCreateIcons();
+    }
+
+    function updateFavoritePlayerButton() {
+        if (!favoriteBtn) return;
+        const isBookmarked = currentPlayingFile && bookmarkedPodcasts.some(b => b.filename === currentPlayingFile);
+        favoriteBtn.classList.toggle('active', Boolean(isBookmarked));
     }
 
     // Play Podcast Function
     function playPodcast(pod) {
         if (currentPlayingFile === pod.filename) {
-            // Toggle pause/play
             if (audioEl.paused) {
                 audioEl.play();
             } else {
@@ -368,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
         playerTitle.textContent = `${pod.category} News Podcast`;
         playerStatus.textContent = `${pod.language} Voice | Playing`;
 
-        // Save state UI updates
+        updateFavoritePlayerButton();
         updatePodcastListUI();
     }
 
@@ -376,23 +483,16 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.podcast-card').forEach(card => {
             const playBtn = card.querySelector('.podcast-play-btn');
             const file = playBtn.getAttribute('data-filename');
-            const icon = playBtn.querySelector('i');
 
             if (file === currentPlayingFile) {
                 card.classList.add('playing');
-                if (audioEl.paused) {
-                    playBtn.innerHTML = '<i data-lucide="play"></i>';
-                } else {
-                    playBtn.innerHTML = '<i data-lucide="pause"></i>';
-                }
+                playBtn.innerHTML = audioEl.paused ? '<i data-lucide="play"></i>' : '<i data-lucide="pause"></i>';
             } else {
                 card.classList.remove('playing');
                 playBtn.innerHTML = '<i data-lucide="play"></i>';
             }
         });
-        lucide.createIcons();
 
-        // Update Bottom Player Play Pause button
         if (audioEl.paused) {
             btnPlayPause.innerHTML = '<i data-lucide="play"></i>';
             miniVisualizer.classList.add('paused');
@@ -400,7 +500,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btnPlayPause.innerHTML = '<i data-lucide="pause"></i>';
             miniVisualizer.classList.remove('paused');
         }
-        lucide.createIcons();
+        safeCreateIcons();
     }
 
     // 6. Generate Podcast Button Action
@@ -412,13 +512,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const category = currentMode === 'automatic' ? selectedCategory : 'General';
         const voice = prefVoice.value;
 
-        let bodyData = { language, lang_code, category, voice };
+        const bodyData = { language, lang_code, category, voice };
         let url = '';
 
         if (currentMode === 'manual') {
             const text = newsTextarea.value.trim();
             if (!text) {
-                alert("Please paste some news article text first!");
+                showToast('Please paste some news article text first.');
                 return;
             }
             bodyData.text = text;
@@ -431,7 +531,6 @@ document.addEventListener('DOMContentLoaded', () => {
             loadingDesc.textContent = `Fetching ${category} news updates from global headlines database, summarizing content, and rendering audio...`;
         }
 
-        // Show overlay
         loadingOverlay.classList.remove('hidden');
 
         try {
@@ -442,21 +541,18 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             const data = await res.json();
 
-            if (data.success) {
-                // Success! Reload Podcasts
+            if (res.ok && data.success) {
                 await loadPodcasts();
-
-                // Clear textarea if manual
                 if (currentMode === 'manual') {
                     newsTextarea.value = '';
                 }
-
-                // Play the newly generated podcast (it should be the first one in the list)
-                if (generatedPodcasts.length > 0) {
-                    playPodcast(generatedPodcasts[0]);
+                const target = generatedPodcasts.find(p => p.filename === data.filename) || generatedPodcasts[0];
+                if (target) {
+                    playPodcast(target);
                 }
+                showToast('Podcast generated successfully!');
             } else {
-                alert(`Error: ${data.error || 'Failed to generate podcast'}`);
+                alert(`Error: ${data.detail || data.error || 'Failed to generate podcast'}`);
             }
         } catch (e) {
             console.error(e);
@@ -476,24 +572,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    audioEl.addEventListener('play', () => {
-        updatePodcastListUI();
-    });
-
-    audioEl.addEventListener('pause', () => {
-        updatePodcastListUI();
-    });
+    audioEl.addEventListener('play', updatePodcastListUI);
+    audioEl.addEventListener('pause', updatePodcastListUI);
 
     audioEl.addEventListener('timeupdate', () => {
         const cur = audioEl.currentTime;
         const dur = audioEl.duration || 0;
-
-        // Calculate progress percentage
         const percent = dur > 0 ? (cur / dur) * 100 : 0;
         progressFill.style.width = `${percent}%`;
         progressThumb.style.left = `${percent}%`;
-
-        // Formatted times
         currentTimeEl.textContent = formatTime(cur);
         totalTimeEl.textContent = formatTime(dur);
     });
@@ -505,51 +592,41 @@ document.addEventListener('DOMContentLoaded', () => {
         return `${m}:${s}`;
     }
 
-    // Seek interaction
     progressTrack.addEventListener('click', (e) => {
-        if (!audioEl.src || audioEl.duration === 0) return;
+        if (!audioEl.src || !audioEl.duration || isNaN(audioEl.duration)) return;
         const rect = progressTrack.getBoundingClientRect();
-        const clickX = e.clientX - rect.left;
-        const width = rect.width;
-        const percentage = clickX / width;
+        const percentage = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
         audioEl.currentTime = percentage * audioEl.duration;
     });
 
-    // Volume controls
-    volumeTrack.addEventListener('click', (e) => {
-        const rect = volumeTrack.getBoundingClientRect();
-        const clickX = e.clientX - rect.left;
-        const width = rect.width;
-        let percentage = clickX / width;
-        if (percentage < 0) percentage = 0;
-        if (percentage > 1) percentage = 1;
-
-        audioEl.volume = percentage;
-        volumeFill.style.width = `${percentage * 100}%`;
-
-        if (percentage === 0) {
+    function updateVolumeIcon(vol, muted) {
+        if (muted || vol === 0) {
             btnMute.innerHTML = '<i data-lucide="volume-x"></i>';
-        } else if (percentage < 0.5) {
+        } else if (vol < 0.5) {
             btnMute.innerHTML = '<i data-lucide="volume-1"></i>';
         } else {
             btnMute.innerHTML = '<i data-lucide="volume-2"></i>';
         }
-        lucide.createIcons();
+        safeCreateIcons();
+    }
+
+    volumeTrack.addEventListener('click', (e) => {
+        const rect = volumeTrack.getBoundingClientRect();
+        let percentage = (e.clientX - rect.left) / rect.width;
+        percentage = Math.min(1, Math.max(0, percentage));
+
+        audioEl.muted = false;
+        audioEl.volume = percentage;
+        volumeFill.style.width = `${percentage * 100}%`;
+        updateVolumeIcon(percentage, false);
     });
 
     btnMute.addEventListener('click', () => {
         audioEl.muted = !audioEl.muted;
-        if (audioEl.muted) {
-            btnMute.innerHTML = '<i data-lucide="volume-x"></i>';
-            volumeFill.style.width = '0%';
-        } else {
-            btnMute.innerHTML = '<i data-lucide="volume-2"></i>';
-            volumeFill.style.width = `${audioEl.volume * 100}%`;
-        }
-        lucide.createIcons();
+        volumeFill.style.width = audioEl.muted ? '0%' : `${audioEl.volume * 100}%`;
+        updateVolumeIcon(audioEl.volume, audioEl.muted);
     });
 
-    // Previous & Next podcast navigation
     const btnPrev = document.getElementById('player-prev');
     const btnNext = document.getElementById('player-next');
 
@@ -567,25 +644,65 @@ document.addEventListener('DOMContentLoaded', () => {
         playPodcast(generatedPodcasts[nextIndex]);
     });
 
-    // Auto-advance to next podcast when current one ends
     audioEl.addEventListener('ended', () => {
         if (generatedPodcasts.length === 0) return;
-        let nextIndex = currentPlayingIndex + 1;
+        const nextIndex = currentPlayingIndex + 1;
         if (nextIndex < generatedPodcasts.length) {
             playPodcast(generatedPodcasts[nextIndex]);
         } else {
-            // End of playlist
             playerStatus.textContent = 'Playlist ended';
             miniVisualizer.classList.add('paused');
             btnPlayPause.innerHTML = '<i data-lucide="play"></i>';
-            lucide.createIcons();
+            safeCreateIcons();
         }
     });
 
-    // Bottom action clicks
-    favoriteBtn.addEventListener('click', () => favoriteBtn.classList.toggle('active'));
+    if (favoriteBtn) {
+        favoriteBtn.addEventListener('click', () => {
+            if (!currentPlayingFile) {
+                showToast('Select a podcast to bookmark.');
+                return;
+            }
+            const currentPod = generatedPodcasts.find(p => p.filename === currentPlayingFile)
+                || bookmarkedPodcasts.find(p => p.filename === currentPlayingFile);
+            if (currentPod) {
+                toggleBookmark(currentPod);
+            }
+        });
+    }
 
+    if (notificationBtn) {
+        notificationBtn.addEventListener('click', () => {
+            showToast(`${allHeadlines.length} headlines loaded, ${generatedPodcasts.length} podcasts ready.`);
+        });
+    }
 
+    // Settings Persistence
+    function applySavedSettings() {
+        const savedMode = localStorage.getItem('newsPodDefaultMode') || 'manual';
+        const savedLang = localStorage.getItem('newsPodDefaultLanguage') || 'Telugu';
+
+        if (settingDefaultMode) settingDefaultMode.value = savedMode;
+        if (settingDefaultLanguage) settingDefaultLanguage.value = savedLang;
+
+        prefLanguage.value = savedLang;
+        populateVoices(savedLang);
+        switchMode(savedMode);
+    }
+
+    if (btnSaveSettings) {
+        btnSaveSettings.addEventListener('click', () => {
+            const modeVal = settingDefaultMode.value;
+            const langVal = settingDefaultLanguage.value;
+            localStorage.setItem('newsPodDefaultMode', modeVal);
+            localStorage.setItem('newsPodDefaultLanguage', langVal);
+
+            prefLanguage.value = langVal;
+            populateVoices(langVal);
+            switchMode(modeVal);
+            showToast('Default settings saved!');
+        });
+    }
 
     // Global Search Functionality
     const searchInput = document.getElementById('main-search-input');
@@ -593,47 +710,26 @@ document.addEventListener('DOMContentLoaded', () => {
         searchInput.addEventListener('input', (e) => {
             const term = e.target.value.trim().toLowerCase();
 
-            // Filter Headlines
-            const headlineCards = document.querySelectorAll('.headline-card');
-            let headlineMatchCount = 0;
-            headlineCards.forEach(card => {
+            document.querySelectorAll('.headline-card').forEach(card => {
                 const text = card.textContent.toLowerCase();
-                if (term === '' || text.includes(term)) {
-                    card.style.display = 'flex';
-                    headlineMatchCount++;
-                } else {
-                    card.style.display = 'none';
-                }
+                card.style.display = (term === '' || text.includes(term)) ? 'flex' : 'none';
             });
 
-            // Filter Podcasts (in recent podcasts and bookmarks)
-            const podcastCards = document.querySelectorAll('.podcast-card');
-            let podcastMatchCount = 0;
-            podcastCards.forEach(card => {
+            document.querySelectorAll('.podcast-card').forEach(card => {
                 const text = card.textContent.toLowerCase();
-                if (term === '' || text.includes(term)) {
-                    card.style.display = 'flex';
-                    podcastMatchCount++;
-                } else {
-                    card.style.display = 'none';
-                }
+                card.style.display = (term === '' || text.includes(term)) ? 'flex' : 'none';
             });
 
-            // If user typed something, smoothly scroll to feed grid so results are immediately visible
-            if (term.length === 1) {
-                const feedGrid = document.querySelector('.feed-grid');
-                if (feedGrid) {
-                    feedGrid.scrollIntoView({ behavior: 'smooth' });
-                }
+            if (term.length === 1 && feedGridSection && !feedGridSection.classList.contains('hidden')) {
+                feedGridSection.scrollIntoView({ behavior: 'smooth' });
             }
         });
     }
 
     // Startup Init
-    const welcomeBanner = document.querySelector('.welcome-banner');
-    if (welcomeBanner) welcomeBanner.classList.add('active');
-    populateVoices("Telugu");
-    switchMode('manual');
+    if (welcomeSection) welcomeSection.classList.add('active');
+    applySavedSettings();
     loadHeadlines();
+    loadBookmarks();
     loadPodcasts();
 });

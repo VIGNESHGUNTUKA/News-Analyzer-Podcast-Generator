@@ -1,63 +1,47 @@
-def summarize(text, keyword_lis):
+import re
 
-    # SPLIT INTO SENTENCES
-    sentences = text.split("\n")
+
+def _split_sentences(text):
+    sentences = []
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        parts = re.split(r"(?<=[.!?])\s+", line)
+        for part in parts:
+            part = part.strip()
+            if part:
+                sentences.append(part)
+    return sentences
+
+
+def summarize(text, keyword_lis):
+    sentences = _split_sentences(text)
+    if not sentences:
+        return ""
 
     sentence_score = {}
-
-    # SCORE EACH SENTENCE
     for index, sentence in enumerate(sentences):
+        lower_sent = sentence.lower()
+        count = sum(1 for word in keyword_lis if word in lower_sent)
+        sentence_score[index] = (count, sentence)
 
-        sentence = sentence.strip()
-
-        if sentence == "":
-            continue
-
-        count = 0
-
-        for word in keyword_lis:
-            if word in sentence.lower():
-                count += 1
-
-        sentence_score[sentence] = (count, index)
-
-    # SORT BY SCORE
+    # Sort by score descending, preserving earlier sentences on ties
     sorted_sent = sorted(
         sentence_score.items(),
-        key=lambda item: item[1][0],
-        reverse=True
+        key=lambda item: (-item[1][0], item[0]),
     )
 
-    # TAKE TOP 3 SENTENCES
-    top_sentence = sorted_sent[:3]
+    # Take top 3 sentences and restore original order
+    top_indices = sorted(idx for idx, _ in sorted_sent[:3])
 
-    # RESTORE ORIGINAL ORDER
-    top_sentence = sorted(
-        top_sentence,
-        key=lambda item: item[1][1]
-    )
-
-    # ALWAYS INCLUDE FIRST SENTENCE
-    summary = []
-
-    first_sentence = sentences[0].strip()
-
-    if first_sentence:
-        summary.append(first_sentence)
-
-    # ADD TOP SENTENCES WITHOUT DUPLICATES
-    for sentence, (count, index) in top_sentence:
-
-        if sentence not in summary:
-            summary.append(sentence)
-
+    # Always include first sentence, then add top sentences without duplicates
+    summary = [sentences[0]]
+    for idx in top_indices:
+        sent = sentences[idx]
+        if sent not in summary:
+            summary.append(sent)
         if len(summary) == 3:
             break
 
-    # BUILD FINAL SUMMARY STRING
-    final_summary = ""
-
-    for sentence in summary:
-        final_summary += sentence + ".\n"
-
-    return final_summary
+    return "\n".join(s.rstrip(".") + "." for s in summary) + "\n"

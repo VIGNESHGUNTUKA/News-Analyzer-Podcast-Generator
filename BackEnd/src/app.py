@@ -1,9 +1,10 @@
 import os
 import sys
 import json
+import shutil
 import traceback
 from datetime import datetime
-from typing import Optional
+from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -14,12 +15,15 @@ from pydantic import BaseModel
 # Project root (two levels up from BackEnd/src/)
 PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
-# Add BackEnd/src to Python path so modules can be imported cleanly
+# Add BackEnd/src and PROJECT_ROOT to Python path so modules can be imported cleanly
 backend_src_dir = os.path.abspath(os.path.dirname(__file__))
-sys.path.insert(0, backend_src_dir)
+if backend_src_dir not in sys.path:
+    sys.path.insert(0, backend_src_dir)
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 # Import existing backend modules
-from config import STOP_WORDS, voices
+from config import OUTPUT_DIR, STOP_WORDS, voices
 from textcleaner import cleaner
 from frequencyanalizer import freq, most_freq_word, top_5_words
 from keywordextractor import extract_keyword
@@ -39,19 +43,47 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Enable CORS for all origins
+# Enable CORS for all origins (credentials disabled when wildcard origin is used)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 # Ensure output directories exist
-os.makedirs(os.path.join(PROJECT_ROOT, "output", "Report"), exist_ok=True)
-os.makedirs(os.path.join(PROJECT_ROOT, "output", "Podcast"), exist_ok=True)
-os.makedirs(os.path.join(PROJECT_ROOT, "output", "Bookmarks"), exist_ok=True)
+PODCAST_DIR = os.path.join(OUTPUT_DIR, "Podcast")
+REPORT_DIR = os.path.join(OUTPUT_DIR, "Report")
+BOOKMARKS_DIR = os.path.join(OUTPUT_DIR, "Bookmarks")
+os.makedirs(REPORT_DIR, exist_ok=True)
+os.makedirs(PODCAST_DIR, exist_ok=True)
+os.makedirs(BOOKMARKS_DIR, exist_ok=True)
+
+
+def _safe_audio_path(base_dir: str, filename: str) -> str:
+    safe_name = os.path.basename(filename)
+    if not safe_name or safe_name != filename:
+        raise HTTPException(status_code=400, detail="Invalid filename")
+    base_abs = os.path.abspath(base_dir)
+    target_abs = os.path.abspath(os.path.join(base_abs, safe_name))
+    if not target_abs.startswith(base_abs + os.sep):
+        raise HTTPException(status_code=400, detail="Invalid filename")
+    return target_abs
+
+
+def _parse_podcast_metadata(filename: str) -> tuple[str, str]:
+    category = "General"
+    language = "English"
+    clean_name = filename.replace("['", "").replace("']", "")
+    if "NewsPodcast" in clean_name:
+        parts = clean_name.split("NewsPodcast_")
+        category = parts[0].replace("News", "") or "General"
+        if len(parts) > 1:
+            language = parts[1].split("_")[0] or "English"
+    elif "Podcast" in clean_name:
+        category = clean_name.split("Podcast")[0] or "General"
+    return category, language
 
 
 # --- Request Models (Pydantic) ---
@@ -128,8 +160,19 @@ def generate_manual(req: ManualNewsRequest):
         winner = detect_category(keyword_lis)
 
         summary = summarize(text, keyword_lis)
-        translated_summary = translation(summary, req.lang_code)
+        if not summary.strip():
+            raise HTTPException(status_code=400, detail="Could not extract a summary from the provided text.")
 
+        try:
+            translated_summary = translation(summary, req.lang_code)
+        except Exception as e:
+            print(f"Translation failed: {e}")
+            raise HTTPException(
+                status_code=503,
+                detail=f"Translation to {req.language} failed. Please try again later."
+            )
+
+        audio_filename = generate_audio(translated_summary, winner, req.language, req.lang_code, req.voice)
         generate_report_for_manual(
             len(words),
             len(dictionary),
@@ -138,16 +181,18 @@ def generate_manual(req: ManualNewsRequest):
             freq_word,
             req.language,
             translated_summary,
+            podcast_filename=audio_filename,
         )
-
-        audio_path = generate_audio(translated_summary, winner, req.language, req.lang_code, req.voice)
 
         return {
             "success": True,
             "category": winner,
             "summary": translated_summary,
-            "audio_path": audio_path
+            "audio_path": f"/api/audio/{quote(audio_filename)}",
+            "filename": audio_filename,
         }
+    except HTTPException:
+        raise
     except Exception as e:
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=str(e))
@@ -164,18 +209,36 @@ def generate_automatic(req: AutomaticNewsRequest):
             result = 20
 
         summary = articles_to_text(articles, req.category, result)
-        translated_summary = translation(summary, req.lang_code)
 
-        generate_report_for_automatic(req.category, req.language, len(articles), translated_summary)
-        audio_path = generate_audio(translated_summary, [req.category], req.language, req.lang_code, req.voice)
+        try:
+            translated_summary = translation(summary, req.lang_code)
+        except Exception as e:
+            print(f"Translation failed: {e}")
+            raise HTTPException(
+                status_code=503,
+                detail=f"Translation to {req.language} failed. Please try again later."
+            )
+
+        audio_filename = generate_audio(translated_summary, req.category, req.language, req.lang_code, req.voice)
+        generate_report_for_automatic(
+            req.category,
+            req.language,
+            len(articles),
+            translated_summary,
+            podcast_filename=audio_filename,
+        )
 
         return {
             "success": True,
             "category": req.category,
             "summary": translated_summary,
-            "audio_path": audio_path,
+            "audio_path": f"/api/audio/{quote(audio_filename)}",
+            "filename": audio_filename,
             "total_articles": len(articles)
         }
+    except HTTPException:
+        raise
+
     except Exception as e:
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=str(e))
@@ -183,35 +246,21 @@ def generate_automatic(req: AutomaticNewsRequest):
 
 @app.get("/api/podcasts")
 def list_podcasts():
-    podcast_dir = os.path.join(PROJECT_ROOT, "output", "Podcast")
     podcasts = []
 
-    if os.path.exists(podcast_dir):
-        files = [f for f in os.listdir(podcast_dir) if f.endswith('.mp3')]
-        files.sort(key=lambda x: os.path.getmtime(os.path.join(podcast_dir, x)), reverse=True)
+    if os.path.exists(PODCAST_DIR):
+        files = [f for f in os.listdir(PODCAST_DIR) if f.endswith('.mp3')]
+        files.sort(key=lambda x: os.path.getmtime(os.path.join(PODCAST_DIR, x)), reverse=True)
 
         for file in files:
-            filepath = os.path.join(podcast_dir, file)
+            filepath = os.path.join(PODCAST_DIR, file)
             mtime = os.path.getmtime(filepath)
             date_str = datetime.fromtimestamp(mtime).strftime("%b %d, %Y - %I:%M %p")
-
-            category = "General"
-            language = "English"
-            clean_name = file.replace("['", "").replace("']", "")
-
-            if "NewsPodcast" in clean_name:
-                parts = clean_name.split("NewsPodcast_")
-                category = parts[0].replace("News", "")
-                if len(parts) > 1:
-                    lang_parts = parts[1].split("_")
-                    language = lang_parts[0]
-            elif "Podcast" in clean_name:
-                parts = clean_name.split("Podcast")
-                category = parts[0]
+            category, language = _parse_podcast_metadata(file)
 
             podcasts.append({
                 "filename": file,
-                "url": f"/api/audio/{file}",
+                "url": f"/api/audio/{quote(file)}",
                 "date": date_str,
                 "category": category,
                 "language": language
@@ -222,7 +271,7 @@ def list_podcasts():
 
 @app.get("/api/audio/{filename}")
 def serve_audio(filename: str):
-    file_path = os.path.join(PROJECT_ROOT, 'output', 'Podcast', filename)
+    file_path = _safe_audio_path(PODCAST_DIR, filename)
     if os.path.exists(file_path):
         return FileResponse(file_path, media_type="audio/mpeg")
     raise HTTPException(status_code=404, detail="Audio file not found")
@@ -230,7 +279,7 @@ def serve_audio(filename: str):
 
 @app.get("/api/bookmarks")
 def get_bookmarks():
-    bookmarks_file = os.path.join(PROJECT_ROOT, "output", "Bookmarks", "bookmarks.json")
+    bookmarks_file = os.path.join(BOOKMARKS_DIR, "bookmarks.json")
     if os.path.exists(bookmarks_file):
         try:
             with open(bookmarks_file, "r", encoding="utf-8") as f:
@@ -243,11 +292,11 @@ def get_bookmarks():
 @app.post("/api/bookmarks/toggle")
 def toggle_bookmark_api(req: BookmarkRequest):
     filename = os.path.basename(req.filename)
-    podcast_dir = os.path.join(PROJECT_ROOT, "output", "Podcast")
-    bookmarks_dir = os.path.join(PROJECT_ROOT, "output", "Bookmarks")
-    bookmarks_json = os.path.join(bookmarks_dir, "bookmarks.json")
+    if not filename or filename != req.filename:
+        raise HTTPException(status_code=400, detail="Invalid filename")
 
-    os.makedirs(bookmarks_dir, exist_ok=True)
+    bookmarks_json = os.path.join(BOOKMARKS_DIR, "bookmarks.json")
+    os.makedirs(BOOKMARKS_DIR, exist_ok=True)
 
     existing = []
     if os.path.exists(bookmarks_json):
@@ -261,8 +310,8 @@ def toggle_bookmark_api(req: BookmarkRequest):
 
     is_bookmarked = any(b.get("filename") == filename for b in existing)
 
-    src_audio = os.path.join(podcast_dir, filename)
-    dst_audio = os.path.join(bookmarks_dir, filename)
+    src_audio = _safe_audio_path(PODCAST_DIR, filename)
+    dst_audio = _safe_audio_path(BOOKMARKS_DIR, filename)
 
     if is_bookmarked:
         existing = [b for b in existing if b.get("filename") != filename]
@@ -274,25 +323,12 @@ def toggle_bookmark_api(req: BookmarkRequest):
         action = "removed"
     else:
         if os.path.exists(src_audio):
-            import shutil
             shutil.copy2(src_audio, dst_audio)
 
-        category = "General"
-        language = "English"
-        clean_name = filename.replace("['", "").replace("']", "")
-        if "NewsPodcast" in clean_name:
-            parts = clean_name.split("NewsPodcast_")
-            category = parts[0].replace("News", "")
-            if len(parts) > 1:
-                lang_parts = parts[1].split("_")
-                language = lang_parts[0]
-        elif "Podcast" in clean_name:
-            parts = clean_name.split("Podcast")
-            category = parts[0]
-
+        category, language = _parse_podcast_metadata(filename)
         entry = {
             "filename": filename,
-            "url": f"/api/audio/bookmarks/{filename}",
+            "url": f"/api/audio/bookmarks/{quote(filename)}",
             "date": datetime.now().strftime("%b %d, %Y - %I:%M %p"),
             "category": category,
             "language": language
@@ -308,10 +344,10 @@ def toggle_bookmark_api(req: BookmarkRequest):
 
 @app.get("/api/audio/bookmarks/{filename}")
 def serve_bookmark_audio(filename: str):
-    file_path = os.path.join(PROJECT_ROOT, 'output', 'Bookmarks', filename)
+    file_path = _safe_audio_path(BOOKMARKS_DIR, filename)
     if os.path.exists(file_path):
         return FileResponse(file_path, media_type="audio/mpeg")
-    fallback_path = os.path.join(PROJECT_ROOT, 'output', 'Podcast', filename)
+    fallback_path = _safe_audio_path(PODCAST_DIR, filename)
     if os.path.exists(fallback_path):
         return FileResponse(fallback_path, media_type="audio/mpeg")
     raise HTTPException(status_code=404, detail="Bookmark audio file not found")
@@ -322,4 +358,4 @@ app.mount("/", StaticFiles(directory=os.path.join(PROJECT_ROOT, "UI"), html=True
 
 if __name__ == '__main__':
     import uvicorn
-    uvicorn.run("app:app", host="127.0.0.1", port=5000, reload=True)
+    uvicorn.run("BackEnd.src.app:app", host="127.0.0.1", port=5000, reload=True)

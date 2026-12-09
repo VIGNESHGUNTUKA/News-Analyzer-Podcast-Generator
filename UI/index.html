@@ -110,7 +110,7 @@
             <!-- Scrollable Page Container -->
             <div class="page-container">
                 <!-- Welcome Banner with animated waves -->
-                <section class="welcome-banner">
+                <section class="welcome-banner" id="welcome-section">
                     <div class="welcome-text">
                         <span class="welcome-tag">Welcome to</span>
                         <h2 class="welcome-title">News<span>Pod</span></h2>
@@ -123,7 +123,7 @@
                 </section>
 
                 <!-- Choose Mode Section -->
-                <section class="section-container">
+                <section class="section-container" id="choose-mode-section">
                     <h3 class="section-title"><i data-lucide="zap"></i> Choose Mode</h3>
                     <div class="modes-grid">
                         <div class="mode-card active" data-mode="manual">
@@ -150,7 +150,7 @@
                 </section>
 
                 <!-- Dynamic Workspace depending on Selected Mode -->
-                <section class="workspace-section">
+                <section class="workspace-section" id="workspace-section">
                     <!-- Manual Mode Content (Default Visible) -->
                     <div id="manual-workspace" class="workspace-pane">
                         <div class="input-card">
@@ -276,7 +276,7 @@
                 </section>
 
                 <!-- Podcast Preferences Banner -->
-                <section class="section-container">
+                <section class="section-container" id="preferences-section">
                     <h3 class="section-title"><i data-lucide="sliders"></i> Podcast Preferences</h3>
                     <div class="preferences-panel">
                         <div class="preference-item" id="pref-category-wrapper">
@@ -331,12 +331,12 @@
                 </div>
 
                 <!-- Two-Column Feed Grid -->
-                <div class="feed-grid">
+                <div class="feed-grid" id="feed-grid-section">
                     <!-- Left Column: Top Headlines -->
                     <div class="feed-column">
                         <div class="column-header">
                             <h3>Top Headlines</h3>
-                            <a href="#" class="view-all">View All</a>
+                            <a href="#" class="view-all" id="view-all-headlines">View All</a>
                         </div>
                         <div class="headlines-list" id="headlines-container">
                             <!-- Dynamically Loaded Headlines -->
@@ -348,7 +348,7 @@
                     <div class="feed-column">
                         <div class="column-header">
                             <h3>Recent Podcasts</h3>
-                            <a href="#" class="view-all">View All</a>
+                            <a href="#" class="view-all" id="view-all-podcasts">View All</a>
                         </div>
                         <div class="podcasts-list" id="podcasts-container">
                             <!-- Dynamically Loaded Podcasts -->
@@ -357,12 +357,47 @@
                     </div>
                 </div>
 
+                <!-- History Section (shown on History tab) -->
+                <section class="section-container hidden" id="history-section">
+                    <h3 class="section-title"><i data-lucide="clock"></i> Podcast History</h3>
+                    <div class="podcasts-list" id="history-container">
+                        <div class="podcast-skeleton">No podcasts generated yet.</div>
+                    </div>
+                </section>
+
                 <!-- Bookmarks Section -->
                 <section class="section-container bookmarks-section" id="bookmarks-section">
                     <h3 class="section-title"><i data-lucide="bookmark"></i> Bookmarked Podcasts</h3>
                     <div class="podcasts-list" id="bookmarks-container">
                         <div class="podcast-skeleton">No bookmarked podcasts yet. Click the bookmark icon on any podcast
                             to save it!</div>
+                    </div>
+                </section>
+
+                <!-- Settings Section (shown on Settings tab) -->
+                <section class="section-container hidden" id="settings-section">
+                    <h3 class="section-title"><i data-lucide="settings"></i> Default Settings</h3>
+                    <div class="preferences-panel">
+                        <div class="preference-item">
+                            <label><i data-lucide="zap"></i> Default Mode</label>
+                            <select id="setting-default-mode">
+                                <option value="manual">Manual News</option>
+                                <option value="automatic">Automatic News</option>
+                            </select>
+                        </div>
+                        <div class="preference-item">
+                            <label><i data-lucide="languages"></i> Default Language</label>
+                            <select id="setting-default-language">
+                                <option value="English">English</option>
+                                <option value="Telugu">Telugu</option>
+                                <option value="Hindi">Hindi</option>
+                                <option value="Tamil">Tamil</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" id="btn-save-settings">
+                            <i data-lucide="check"></i>
+                            Save Defaults
+                        </button>
                     </div>
                 </section>
 

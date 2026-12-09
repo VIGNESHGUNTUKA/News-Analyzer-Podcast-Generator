@@ -1,0 +1,160 @@
+{
+    "information": {
+        "realTimeArticles": {
+            "message": "Real-time news data is only available on paid plans. Free plan has a 12-hour delay. Upgrade your plan here to remove the delay: https://gnews.io/change-plan"
+        }
+    },
+    "totalArticles": 557140,
+    "articles": [
+        {
+            "id": "e04346f4f7d98930ce004202f7111e20",
+            "title": "Has Apple inadvertently shot itself in the foot? Demand for iPhone 18 appears subdued",
+            "description": "Early pre-orders for Apple’s iPhone 18 Pro and Pro Max indicate softer demand than in previous years, potentially reflecting economic pressures and anticipation for the upcoming foldable iPhone Duo. However, possibly improved inventory levels and the limited scope of initial sales data make it too early to assess the lineup's overall performance.",
+            "content": "Apple's iPhone Duo appears to have stolen the spotlight. Or so one might think, as pre-orders for the iPhone 18 Pro and iPhone 18 Pro Max appear to have gotten off to a considerably weaker start than in previous years. Roughly one hour after the US p... [836 chars]",
+            "url": "https://www.notebookcheck.net/Has-Apple-inadvertently-shot-itself-in-the-foot-Demand-for-iPhone-18-appears-subdued.1398551.0.html",
+            "image": "https://www.notebookcheck.net/fileadmin/Notebooks/News/_nc5/Apple-Cropped.jpg",
+            "publishedAt": "2026-09-13T23:04:00Z",
+            "lang": "en",
+            "source": {
+                "id": "6f43ddc905277d3cab59591df0bcaa6d",
+                "name": "Notebookcheck",
+                "url": "https://www.notebookcheck.net"
+            }
+        },
+        {
+            "id": "bd72485f542a87a7886764392441c93c",
+            "title": "Trump calls on Ukraine to halt strikes on Russian diesel fuel, says attacks causing shortage",
+            "description": "Trump urges Ukraine to stop diesel strikes on Russia, citing global fuel shortages and rising U.S. prices ahead of elections.",
+            "content": "U.S. President Donald Trump on Sunday (September 13, 2026) called on Ukrainian President Volodymyr Zelenskyy to halt strikes on Russian oil refineries and other infrastructure used to produce and distribute diesel, saying the attacks are causing a gl... [2019 chars]",
+            "url": "https://www.thehindu.com/news/international/trump-calls-on-ukraine-to-halt-strikes-on-russian-diesel-fuel-says-attacks-causing-shortage/article71464691.ece",
+            "image": "https://th-i.thgim.com/public/incoming/mdxiuc/article71464692.ece/alternates/LANDSCAPE_1200/Trump_Ireland_74237.jpg",
+            "publishedAt": "2026-09-13T23:01:34Z",
+            "lang": "en",
+            "source": {
+                "id": "b186b851cfda2f4463224771573fadf2",
+                "name": "The Hindu",
+                "url": "https://www.thehindu.com"
+            }
+        },
+        {
+            "id": "ae99003662e6b3c8d2eab6a5387e3fea",
+            "title": "StanChart Warns Oil Is Now Built for Sharper, More Frequent Spikes",
+            "description": "Oil prices briefly approached $110 as hopes for a quick U.S.-Iran resolution faded, with Standard Chartered expecting continued volatility and increasingly sharp upside price spikes.",
+            "content": "Oil prices hit nearly $110 per barrel on Thursday for the first time since July, with no end in sight for the Middle East conflict. The IRGC announced on Wednesday that it had attacked and heavily damaged eight oil tankers and two U.S. Navy destroyer... [5162 chars]",
+            "url": "https://oilprice.com/Energy/Oil-Prices/StanChart-Warns-Oil-Is-Now-Built-for-Sharper-More-Frequent-Spikes.html",
+            "image": "https://d32r1sh890xpii.cloudfront.net/article/1200x675/2026-09-13_vaifrmxv3t.jpg",
+            "publishedAt": "2026-09-13T23:00:00Z",
+            "lang": "en",
+            "source": {
+                "id": "0bfd2fc1956a6c3bdfd830c196c1fbab",
+                "name": "Crude Oil Prices Today | OilPrice.com",
+                "url": "https://oilprice.com"
+            }
+        },
+        {
+            "id": "bb433145e214799270e520e33cbe0f2d",
+            "title": "Apple Unveils iPhone Duo as Its First Foldable Smartphone for $1,999",
+            "description": "Apple has introduced the iPhone Duo, its first foldable smartphone, featuring dual displays, a nearly invisible crease, adaptive software, and a starting price of $1,999.",
+            "content": "Apple has unveiled the iPhone Duo, its first foldable smartphone and the biggest update to the iPhone lineup in nearly 20 years. The device combines a compact outer screen with a large inner display that becomes available when the body is unfolded.\nA... [2983 chars]",
+            "url": "https://mezha.net/eng/news/6d2e7276_apple_unveils_iphone/",
+            "image": "https://mezha.net/eng/kd_image_generate/6d2e7276_apple_unveils_iphone/3722733.jpg?ver=2.0.15",
+            "publishedAt": "2026-09-13T22:45:19Z",
+            "lang": "en",
+            "source": {
+                "id": "625fb51b57a1145b9fbd4791ab982a0e",
+                "name": "mezha.net",
+                "url": "https://mezha.net"
+            }
+        },
+        {
+            "id": "7e1b76b982222957a405fc147a082a22",
+            "title": "iPhone 18 Pro in India: Jio, Airtel and Vi Show No Offer This Weekend, and Where the Cashback Sits",
+            "description": "Jio, Airtel and Vi's own pages show no iPhone 18 Pro offer this weekend. Apple India's own cashback and EMI terms remain the only confirmed money angle.",
+            "content": "Jio’s, Airtel’s and Vi’s own homepages carry no iPhone 18 Pro offer this pre-order weekend, checked directly on Sunday, September 13. The only confirmed cashback and EMI terms for iPhone 18 Pro in India still come from Apple’s own storefront, not fro... [2969 chars]",
+            "url": "https://www.macobserver.com/news/iphone-18-pro-india-jio-airtel-vi-no-offer-weekend/",
+            "image": "https://www.macobserver.com/wp-content/uploads/2026/09/apple-iphone-18-pro-2up-260909.jpg",
+            "publishedAt": "2026-09-13T22:32:35Z",
+            "lang": "en",
+            "source": {
+                "id": "1f9e17d7f8b4462e5f2413ec925d46ea",
+                "name": "The Mac Observer",
+                "url": "https://www.macobserver.com"
+            }
+        },
+        {
+            "id": "507321bfdb0193b2fef0523fe0b67af9",
+            "title": "Xi's 5-point action plan for Brics may see red flags go up in India",
+            "description": "India News: NEW DELHI: Chinese President Xi Jinping's statement on integrating markets and developing an open-source AI platform, along with other initiatives he .",
+            "content": "Brics Summit 2026: Prime Minister Narendra Modi and Chinese President Xi Jinping\nNEW DELHI: Chinese President Xi Jinping's statement on integrating markets and developing an open-source AI platform, along with other initiatives he proposed, is unlike... [2611 chars]",
+            "url": "https://timesofindia.indiatimes.com/india/xis-5-point-action-plan-for-brics-may-see-red-flags-go-up-in-india/articleshow/134225006.cms",
+            "image": "https://static.toiimg.com/thumb/msid-134225156,width-1280,height-720,resizemode-6,overlay-toi_sw,pt-32,y_pad-600/photo.jpg",
+            "publishedAt": "2026-09-13T20:50:00Z",
+            "lang": "en",
+            "source": {
+                "id": "9c931d3332c3a87c89b804230892aa64",
+                "name": "The Times of India",
+                "url": "https://timesofindia.indiatimes.com"
+            }
+        },
+        {
+            "id": "984ff3dcaab01dede5a2ac78c2986c39",
+            "title": "Talks between Iran and Gulf countries in Oman postponed ‘in the interests of consensus’",
+            "description": "Iran-Gulf talks in Oman postponed for consensus, aiming for stability in the Strait of Hormuz amid ongoing regional tensions.",
+            "content": "​A meeting ‌in Oman ​between ⁠Gulf countries and ‌Iran to ‌discuss ‌possible ⁠agreements ⁠on the Strait of ​Hormuz, ‌which had been scheduled ‌for ​Monday (September 14, 2026), has been postponed, ⁠Omani Foreign ‌Minister Badr Albusaidi said ‌on X ​l... [2118 chars]",
+            "url": "https://www.thehindu.com/news/international/talks-between-iran-and-gulf-countries-in-oman-postponed-in-the-interests-of-consensus/article71464526.ece",
+            "image": "https://th-i.thgim.com/public/incoming/j8a8p3/article71464530.ece/alternates/LANDSCAPE_1200/2026-08-25T151306Z_2102988309_RC2Q5NAY0RDK_RTRMADP_3_IRAN-CRISIS-OMAN.JPG",
+            "publishedAt": "2026-09-13T20:23:51Z",
+            "lang": "en",
+            "source": {
+                "id": "b186b851cfda2f4463224771573fadf2",
+                "name": "The Hindu",
+                "url": "https://www.thehindu.com"
+            }
+        },
+        {
+            "id": "d309cf52435f81be6a54de2717fae904",
+            "title": "Asia Cup: Indian women's cricket team refuses to accept trophy from ACC head Mohsin Naqvi",
+            "description": "Indian women's cricket team declines Asia Cup trophy from ACC head Mohsin Naqvi after defeating Sri Lanka, continuing trophy impasse.",
+            "content": "The Asia Cup trophy impasse continued for the second year in a row after the victorious Indian women’s cricket team on Sunday (September 13, 2026) did not accept the cup from Mohsin Naqvi, the Asian Cricket Council (ACC) chairperson from Pakistan.\nHa... [1177 chars]",
+            "url": "https://www.thehindu.com/sport/cricket/asia-cup-indian-womens-cricket-team-refuses-to-accept-trophy-from-acc-head-mohsin-naqvi/article71464494.ece",
+            "image": "https://th-i.thgim.com/public/incoming/r0cgb7/article71464512.ece/alternates/LANDSCAPE_1200/AP09_29_2025_000045B.jpg",
+            "publishedAt": "2026-09-13T19:41:10Z",
+            "lang": "en",
+            "source": {
+                "id": "b186b851cfda2f4463224771573fadf2",
+                "name": "The Hindu",
+                "url": "https://www.thehindu.com"
+            }
+        },
+        {
+            "id": "1f2c0810e2b6d1f656a23fb5f47bcd4a",
+            "title": "Apple counters steep iPhone price hike with cashback, trade",
+            "description": "Trade-ins are also becoming an important affordability lever. Consumers could get an exchange bonus of up to Rs 10,000 on the iPhone 18 Pro and iPhone 18 Pro Max, with a similar offer expected for the Duo when it comes, while the iPhone 17 is expected to get an exchange bonus of up to Rs 8,000, retailer sources told Moneycontrol.",
+            "content": "Market Mastery\nWebinar by Vishal Malkan\nFind the weak links\nin your portfolio by Vishal Malkan\nApple is leaning more heavily on cashback, trade-ins and easy payment options to cushion consumers from its steep iPhone price increases in India, rolling ... [5692 chars]",
+            "url": "https://www.moneycontrol.com/technology/apple-counters-steep-iphone-price-hike-with-cashback-trade-ins-offers-to-woo-buyers-ahead-of-festive-season-article-14029038.html",
+            "image": "https://images.moneycontrol.com/static-mcnews/2026/09/20260910052407_iphone3.jpg",
+            "publishedAt": "2026-09-13T19:30:48Z",
+            "lang": "en",
+            "source": {
+                "id": "d602a2d12746f6ca2f63931f376faf99",
+                "name": "Moneycontrol.com",
+                "url": "https://www.moneycontrol.com"
+            }
+        },
+        {
+            "id": "a517d69eb1f4f6d6da17aa964601df00",
+            "title": "IND vs AFG: Arshdeep, Abhishek power India to 7-wicket win over Afghanistan",
+            "description": "The 157-run chase turned into a walk in the park as Abhishek smashed seven sixes in his 32-ball 84, with India completing the chase in just 13.4 overs to take a 1-0 lead in the three-match series.",
+            "content": "The 157-run chase turned into a walk in the park as Abhishek smashed seven sixes in his 32-ball 84, with India completing the chase in just 13.4 overs to take a 1-0 lead in the three-match series.\nAfghanistan vs India 1st T20I full scorecard\nAnish Ku... [8090 chars]",
+            "url": "https://www.business-standard.com/cricket/news/india-vs-afghanistan-live-streaming-how-to-watch-1st-t20i-live-in-india-126091300545_1.html",
+            "image": "https://bsmedia.business-standard.com/_media/bs/img/article/2026-09/13/thumb/featurecrop/1200X628/1789320438-9429.jpg",
+            "publishedAt": "2026-09-13T19:30:24Z",
+            "lang": "en",
+            "source": {
+                "id": "5ed2df194738c4214db138d4e70f2425",
+                "name": "business-standard.com",
+                "url": "https://www.business-standard.com"
+            }
+        }
+    ]
+}
